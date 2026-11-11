@@ -11,7 +11,7 @@ import {
 } from "@/api/invoices";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
 import { Pagination } from "@/components/common/Pagination";
-import { EmptyState, ErrorState, SkeletonRows } from "@/components/common/states";
+import { EmptyState, ErrorState, PageSpinner } from "@/components/common/states";
 import { ClientDialog } from "@/components/invoices/ClientDialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -38,8 +38,8 @@ import { errorMessage, showError } from "@/lib/errors";
 import { PAGE_SIZE } from "@/lib/query";
 import { usePage } from "@/lib/usePage";
 
-function ListSkeleton() {
-  return <SkeletonRows count={5} height="h-16" label="Loading clients…" />;
+function ListLoading() {
+  return <PageSpinner compact label="Loading clients…" />;
 }
 
 export function ClientsPage() {
@@ -145,7 +145,7 @@ export function ClientsPage() {
           </div>
 
           {isLoading ? (
-            <ListSkeleton />
+            <ListLoading />
           ) : isError ? (
             <ErrorState
               title="Could not load clients"

@@ -14,7 +14,7 @@ import { Link } from "react-router-dom";
 import { useDashboard } from "@/api/dashboard";
 import { ROLE_LABELS, useHealth } from "@/api/queries";
 import { useAuth } from "@/auth/AuthContext";
-import { EmptyState, ErrorState } from "@/components/common/states";
+import { EmptyState, ErrorState, InlineSpinner, PageSpinner } from "@/components/common/states";
 import { ActivityList } from "@/components/dashboard/ActivityList";
 import { LeaveList } from "@/components/dashboard/LeaveList";
 import { MetricCard } from "@/components/dashboard/MetricCard";
@@ -28,32 +28,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
 import { errorMessage } from "@/lib/errors";
-
-function PageSkeleton() {
-  return (
-    <div className="mx-auto w-full max-w-6xl space-y-6" aria-busy="true" aria-live="polite">
-      <div className="space-y-2">
-        <Skeleton className="h-8 w-64" />
-        <Skeleton className="h-4 w-48" />
-      </div>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {Array.from({ length: 4 }).map((_, index) => (
-          <Skeleton key={index} className="h-28 w-full" />
-        ))}
-      </div>
-      <Skeleton className="h-64 w-full" />
-      <span className="sr-only">Loading your dashboard…</span>
-    </div>
-  );
-}
 
 function SystemStatus() {
   const { data, isLoading, isError, refetch } = useHealth();
 
   if (isLoading) {
-    return <Skeleton className="h-6 w-40" />;
+    return <InlineSpinner label="Checking system status…" />;
   }
 
   if (isError) {
@@ -115,7 +96,7 @@ export function DashboardPage() {
   const { data, isLoading, isError, error, refetch } = useDashboard();
 
   if (user === null) return null;
-  if (isLoading) return <PageSkeleton />;
+  if (isLoading) return <PageSpinner label="Loading your dashboard…" />;
 
   if (isError || data === undefined) {
     return (

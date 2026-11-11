@@ -14,7 +14,7 @@ import {
   useTeams,
   useUpdateTeam,
 } from "@/api/teams";
-import { EmptyState, ErrorState, SkeletonRows } from "@/components/common/states";
+import { EmptyState, ErrorState, PageSpinner } from "@/components/common/states";
 import { Field } from "@/components/form/Field";
 import { FormError } from "@/components/form/FieldError";
 import { Button } from "@/components/ui/button";
@@ -156,8 +156,8 @@ function TeamDialog({
   );
 }
 
-function ListSkeleton() {
-  return <SkeletonRows count={4} height="h-14" label="Loading teams…" />;
+function ListLoading() {
+  return <PageSpinner compact label="Loading teams…" />;
 }
 
 export function TeamsPage() {
@@ -200,7 +200,7 @@ export function TeamsPage() {
           </div>
 
           {isLoading ? (
-            <ListSkeleton />
+            <ListLoading />
           ) : isError ? (
             <ErrorState
               title="Could not load teams"

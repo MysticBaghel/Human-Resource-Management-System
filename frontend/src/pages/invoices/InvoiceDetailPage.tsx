@@ -14,7 +14,7 @@ import {
   type InvoiceAttachment,
 } from "@/api/invoices";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
-import { ErrorState } from "@/components/common/states";
+import { ErrorState, PageSpinner } from "@/components/common/states";
 import { InvoiceAttachmentsCard } from "@/components/invoices/detail/InvoiceAttachmentsCard";
 import { InvoiceHeader } from "@/components/invoices/detail/InvoiceHeader";
 import { InvoiceLineItemsCard } from "@/components/invoices/detail/InvoiceLineItemsCard";
@@ -28,23 +28,8 @@ import { SendInvoiceDialog } from "@/components/invoices/SendInvoiceDialog";
 import { SendReminderDialog } from "@/components/invoices/SendReminderDialog";
 import { UploadInvoiceDialog } from "@/components/invoices/UploadInvoiceDialog";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/toast";
 import { errorMessage, showError } from "@/lib/errors";
-
-function PageSkeleton() {
-  return (
-    <div className="mx-auto w-full max-w-7xl space-y-6" aria-busy="true">
-      <Skeleton className="h-8 w-64" />
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {Array.from({ length: 4 }).map((_, index) => (
-          <Skeleton key={index} className="h-28 w-full" />
-        ))}
-      </div>
-      <Skeleton className="h-96 w-full" />
-    </div>
-  );
-}
 
 export function InvoiceDetailPage() {
   const { id } = useParams();
@@ -77,7 +62,7 @@ export function InvoiceDetailPage() {
     }
   }, [invoice, searchParams, setSearchParams]);
 
-  if (isLoading) return <PageSkeleton />;
+  if (isLoading) return <PageSpinner label="Loading invoice…" />;
 
   if (isError || invoice === undefined) {
     return (

@@ -8,6 +8,7 @@ import { z } from "zod";
 
 import { ApiError } from "@/api/client";
 import { useAuth } from "@/auth/AuthContext";
+import { FullPageSpinner } from "@/components/common/states";
 import { FieldError, FormError } from "@/components/form/FieldError";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -48,8 +49,13 @@ export function LoginPage() {
   const redirectTo =
     (location.state as { from?: string } | null)?.from ?? "/";
 
+  // Resolve the session first so the form does not flash before a redirect.
+  if (isLoading) {
+    return <FullPageSpinner />;
+  }
+
   // Already signed in: no reason to show the form.
-  if (!isLoading && isAuthenticated) {
+  if (isAuthenticated) {
     return <Navigate to={redirectTo} replace />;
   }
 

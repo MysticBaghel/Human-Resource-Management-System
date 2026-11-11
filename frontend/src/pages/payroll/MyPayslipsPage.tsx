@@ -10,7 +10,7 @@ import {
   type PayrollRecord,
 } from "@/api/payroll";
 import { Pagination } from "@/components/common/Pagination";
-import { EmptyState, ErrorState } from "@/components/common/states";
+import { EmptyState, ErrorState, PageSpinner } from "@/components/common/states";
 import { SalaryBreakdown } from "@/components/payroll/SalaryBreakdown";
 import { PaymentStatusBadge } from "@/components/payroll/StatusBadges";
 import { Button } from "@/components/ui/button";
@@ -21,7 +21,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
   TableBody,
@@ -33,19 +32,6 @@ import {
 import { formatDate, formatMoney } from "@/lib/format";
 import { errorMessage, showError } from "@/lib/errors";
 import { PAGE_SIZE } from "@/lib/query";
-
-function PageSkeleton() {
-  return (
-    <div className="mx-auto w-full max-w-5xl space-y-6" aria-busy="true">
-      <div className="space-y-2">
-        <Skeleton className="h-8 w-48" />
-        <Skeleton className="h-4 w-72" />
-      </div>
-      <Skeleton className="h-64 w-full" />
-      <Skeleton className="h-56 w-full" />
-    </div>
-  );
-}
 
 export function MyPayslipsPage() {
   const [downloadingId, setDownloadingId] = useState<number | null>(null);
@@ -62,7 +48,9 @@ export function MyPayslipsPage() {
     page_size: PAGE_SIZE,
   });
 
-  if (structures.isLoading || records.isLoading) return <PageSkeleton />;
+  if (structures.isLoading || records.isLoading) {
+    return <PageSpinner label="Loading your payslips…" />;
+  }
 
   if (structures.isError || records.isError) {
     const failure = structures.error ?? records.error;

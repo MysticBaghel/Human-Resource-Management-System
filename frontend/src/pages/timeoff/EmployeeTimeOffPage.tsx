@@ -5,10 +5,9 @@ import { Link, useParams } from "react-router-dom";
 
 import { useEmployee } from "@/api/employees";
 import { useLeaveBalances, useLeaveRequests } from "@/api/leave";
-import { EmptyState, ErrorState } from "@/components/common/states";
+import { EmptyState, ErrorState, PageSpinner } from "@/components/common/states";
 import { BalanceCards } from "@/components/leave/BalanceCards";
 import { LeaveStatusBadge } from "@/components/leave/LeaveStatusBadge";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
   TableBody,
@@ -26,28 +25,6 @@ function requestedOn(value: string): string {
     month: "short",
     year: "numeric",
   });
-}
-
-function PageSkeleton() {
-  return (
-    <div className="mx-auto w-full max-w-4xl space-y-6" aria-busy="true" aria-live="polite">
-      <Skeleton className="h-4 w-28" />
-      <div className="flex items-center gap-4">
-        <Skeleton className="h-14 w-14 rounded-full" />
-        <div className="space-y-2">
-          <Skeleton className="h-6 w-48" />
-          <Skeleton className="h-4 w-32" />
-        </div>
-      </div>
-      <div className="grid gap-4 sm:grid-cols-3">
-        {Array.from({ length: 3 }).map((_, index) => (
-          <Skeleton key={index} className="h-32 w-full" />
-        ))}
-      </div>
-      <Skeleton className="h-48 w-full" />
-      <span className="sr-only">Loading this person's time off…</span>
-    </div>
-  );
 }
 
 export function EmployeeTimeOffPage() {
@@ -83,7 +60,9 @@ export function EmployeeTimeOffPage() {
   const balances = balancesData?.results ?? [];
   const requests = requestsData?.results ?? [];
 
-  if (employeeLoading) return <PageSkeleton />;
+  if (employeeLoading) {
+    return <PageSpinner label="Loading this person's time off…" />;
+  }
 
   if (isError || employee === undefined) {
     return (
@@ -145,11 +124,7 @@ export function EmployeeTimeOffPage() {
         </h2>
 
         {balancesLoading ? (
-          <div className="grid gap-4 sm:grid-cols-3" aria-busy="true">
-            {Array.from({ length: 3 }).map((_, index) => (
-              <Skeleton key={index} className="h-32 w-full" />
-            ))}
-          </div>
+          <PageSpinner compact label="Loading balances…" />
         ) : balancesError ? (
           <ErrorState
             title="Could not load the balances"
@@ -175,12 +150,7 @@ export function EmployeeTimeOffPage() {
         </h2>
 
         {requestsLoading ? (
-          <div className="space-y-2" aria-busy="true" aria-live="polite">
-            {Array.from({ length: 3 }).map((_, index) => (
-              <Skeleton key={index} className="h-12 w-full" />
-            ))}
-            <span className="sr-only">Loading requests…</span>
-          </div>
+          <PageSpinner compact label="Loading requests…" />
         ) : requestsError ? (
           <ErrorState
             title="Could not load the requests"

@@ -10,7 +10,7 @@ import {
   useReviewLeaveRequest,
 } from "@/api/leave";
 import { useAuth } from "@/auth/AuthContext";
-import { EmptyState, ErrorState, SkeletonRows } from "@/components/common/states";
+import { EmptyState, ErrorState, PageSpinner } from "@/components/common/states";
 import { LeaveStatusBadge } from "@/components/leave/LeaveStatusBadge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -36,8 +36,8 @@ function requestedOn(value: string): string {
   });
 }
 
-function ListSkeleton() {
-  return <SkeletonRows count={3} height="h-24" label="Loading leave requests…" />;
+function ListLoading() {
+  return <PageSpinner compact label="Loading leave requests…" />;
 }
 
 export function ApprovalsPage() {
@@ -121,7 +121,7 @@ export function ApprovalsPage() {
         </CardHeader>
         <CardContent>
           {isLoading ? (
-            <ListSkeleton />
+            <ListLoading />
           ) : isError ? (
             <ErrorState
               title="Could not load leave requests"

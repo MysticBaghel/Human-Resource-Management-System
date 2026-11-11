@@ -23,7 +23,7 @@ import {
   type PayrollStatus,
 } from "@/api/payroll";
 import { Pagination } from "@/components/common/Pagination";
-import { EmptyState, ErrorState, SkeletonRows } from "@/components/common/states";
+import { EmptyState, ErrorState, PageSpinner } from "@/components/common/states";
 import { PayrollRecordsList } from "@/components/payroll/PayrollRecordsList";
 import { GeneratePayrollDialog } from "@/components/payroll/GeneratePayrollDialog";
 import { PaymentStatusDialog } from "@/components/payroll/PaymentStatusDialog";
@@ -40,8 +40,8 @@ import { errorMessage, showError } from "@/lib/errors";
 import { PAGE_SIZE } from "@/lib/query";
 import { usePage } from "@/lib/usePage";
 
-function ListSkeleton() {
-  return <SkeletonRows count={6} height="h-16" label="Loading payroll records…" />;
+function ListLoading() {
+  return <PageSpinner compact label="Loading payroll records…" />;
 }
 
 function yearOptions(selected: number): number[] {
@@ -233,7 +233,7 @@ export function MonthlyPayrollPage() {
           </div>
 
           {isLoading ? (
-            <ListSkeleton />
+            <ListLoading />
           ) : isError ? (
             <ErrorState
               title="Could not load payroll records"

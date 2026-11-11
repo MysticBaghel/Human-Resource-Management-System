@@ -11,7 +11,7 @@ import {
 import { Link } from "react-router-dom";
 
 import { usePayrollDashboard } from "@/api/payroll";
-import { EmptyState, ErrorState } from "@/components/common/states";
+import { EmptyState, ErrorState, PageSpinner } from "@/components/common/states";
 import { PayrollMetricCard } from "@/components/payroll/PayrollMetricCard";
 import { PaymentStatusBadge, PayrollStatusBadge } from "@/components/payroll/StatusBadges";
 import { Button } from "@/components/ui/button";
@@ -22,7 +22,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
   TableBody,
@@ -34,27 +33,10 @@ import {
 import { formatMoney, formatPayPeriod } from "@/lib/format";
 import { errorMessage } from "@/lib/errors";
 
-function PageSkeleton() {
-  return (
-    <div className="mx-auto w-full max-w-6xl space-y-6" aria-busy="true">
-      <div className="space-y-2">
-        <Skeleton className="h-8 w-56" />
-        <Skeleton className="h-4 w-80" />
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {Array.from({ length: 4 }).map((_, index) => (
-          <Skeleton key={index} className="h-28 w-full" />
-        ))}
-      </div>
-      <Skeleton className="h-64 w-full" />
-    </div>
-  );
-}
-
 export function PayrollDashboardPage() {
   const { data, isLoading, isError, error, refetch } = usePayrollDashboard();
 
-  if (isLoading) return <PageSkeleton />;
+  if (isLoading) return <PageSpinner label="Loading the payroll dashboard…" />;
 
   if (isError || data === undefined) {
     return (

@@ -13,7 +13,7 @@ import { ROLE_LABELS, type Role } from "@/api/queries";
 import { useTeams } from "@/api/teams";
 import { useAuth } from "@/auth/AuthContext";
 import { Pagination } from "@/components/common/Pagination";
-import { EmptyState, ErrorState, SkeletonRows } from "@/components/common/states";
+import { EmptyState, ErrorState, PageSpinner } from "@/components/common/states";
 import { StatusBadge } from "@/components/employees/StatusBadge";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -36,8 +36,8 @@ import { usePage } from "@/lib/usePage";
 const ROLE_OPTIONS: Role[] = ["admin", "hr", "manager", "employee"];
 const STATUS_OPTIONS: EmployeeStatus[] = ["active", "inactive"];
 
-function ListSkeleton() {
-  return <SkeletonRows count={6} height="h-14" label="Loading employees…" />;
+function ListLoading() {
+  return <PageSpinner compact label="Loading employees…" />;
 }
 
 export function EmployeesPage() {
@@ -151,7 +151,7 @@ export function EmployeesPage() {
           </div>
 
           {isLoading ? (
-            <ListSkeleton />
+            <ListLoading />
           ) : isError ? (
             <ErrorState
               title="Could not load employees"

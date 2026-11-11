@@ -25,7 +25,7 @@ import {
 } from "@/api/invoices";
 import { Pagination } from "@/components/common/Pagination";
 import { MetricCard } from "@/components/common/MetricCard";
-import { EmptyState, ErrorState } from "@/components/common/states";
+import { EmptyState, ErrorState, PageSpinner } from "@/components/common/states";
 import { InvoiceFormDialog } from "@/components/invoices/InvoiceFormDialog";
 import { InvoiceList } from "@/components/invoices/InvoiceList";
 import { ReminderQueueCard } from "@/components/invoices/ReminderQueueCard";
@@ -36,7 +36,6 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
-import { Skeleton } from "@/components/ui/skeleton";
 import { useDebouncedValue } from "@/lib/useDebouncedValue";
 import { formatMoney } from "@/lib/format";
 import { errorMessage } from "@/lib/errors";
@@ -52,32 +51,8 @@ const STATUS_OPTIONS: Array<InvoiceStatus | "overdue"> = [
   "overdue",
 ];
 
-function PageSkeleton() {
-  return (
-    <div className="mx-auto w-full max-w-7xl space-y-6" aria-busy="true">
-      <div className="space-y-2">
-        <Skeleton className="h-8 w-52" />
-        <Skeleton className="h-4 w-80" />
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {Array.from({ length: 4 }).map((_, index) => (
-          <Skeleton key={index} className="h-28 w-full" />
-        ))}
-      </div>
-      <Skeleton className="h-80 w-full" />
-    </div>
-  );
-}
-
-function ListSkeleton() {
-  return (
-    <div className="space-y-2" aria-busy="true" aria-live="polite">
-      {Array.from({ length: 6 }).map((_, index) => (
-        <Skeleton key={index} className="h-16 w-full" />
-      ))}
-      <span className="sr-only">Loading invoices…</span>
-    </div>
-  );
+function ListLoading() {
+  return <PageSpinner compact label="Loading invoices…" />;
 }
 
 export function InvoicesPage() {
@@ -117,7 +92,7 @@ export function InvoicesPage() {
     navigate(`/invoices/${invoice.id}`);
   }
 
-  if (dashboard.isLoading) return <PageSkeleton />;
+  if (dashboard.isLoading) return <PageSpinner label="Loading invoices…" />;
 
   if (dashboard.isError || dashboard.data === undefined) {
     return (
@@ -246,7 +221,7 @@ export function InvoicesPage() {
           </div>
 
           {invoices.isLoading ? (
-            <ListSkeleton />
+            <ListLoading />
           ) : invoices.isError ? (
             <ErrorState
               title="Could not load invoices"

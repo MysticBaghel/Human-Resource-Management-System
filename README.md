@@ -17,7 +17,7 @@ Gmail API with OAuth 2.0.
 - Invoices: clients, line items, tax/discount, payments, reminders, uploads and
   PDF invoices
 - Role-scoped dashboards, audit logging and the full JSON API
-- Responsive React pages with loading, empty and error states
+- Responsive React pages with animated loading spinners, empty and error states
 
 ## Quick start
 

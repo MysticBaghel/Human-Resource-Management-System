@@ -8,14 +8,13 @@ import {
   useCalendar,
   useLeaveTypes,
 } from "@/api/leave";
-import { ErrorState } from "@/components/common/states";
+import { ErrorState, PageSpinner } from "@/components/common/states";
 import {
   leaveChipClass,
   leaveDotClass,
 } from "@/components/leave/leaveColors";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   eachDate,
   monthGrid,
@@ -113,7 +112,7 @@ export function TeamCalendarPage() {
       <Card>
         <CardContent className="space-y-4 p-3 sm:p-6">
           {isLoading ? (
-            <Skeleton className="h-96 w-full" />
+            <PageSpinner compact label="Loading the calendar…" />
           ) : isError ? (
             <ErrorState
               title="Could not load the calendar"

@@ -5,15 +5,15 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 
 import { useEmployees } from "@/api/employees";
-import { EmptyState, ErrorState, SkeletonRows } from "@/components/common/states";
+import { EmptyState, ErrorState, PageSpinner } from "@/components/common/states";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useDebouncedValue } from "@/lib/useDebouncedValue";
 import { errorMessage } from "@/lib/errors";
 
-function DirectorySkeleton() {
-  return <SkeletonRows count={5} height="h-10" label="Loading employees…" />;
+function DirectoryLoading() {
+  return <PageSpinner compact label="Loading employees…" />;
 }
 
 export function LeaveDirectory() {
@@ -61,7 +61,7 @@ export function LeaveDirectory() {
           </div>
 
           {isLoading ? (
-            <DirectorySkeleton />
+            <DirectoryLoading />
           ) : isError ? (
             <ErrorState
               title="Could not load employees"

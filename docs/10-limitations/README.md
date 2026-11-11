@@ -11,6 +11,10 @@ a check behind it; the items below are not claimed as verified.
   every page were exercised over HTTP, but nobody has clicked through the payroll
   dialogs, salary revision history, employee portal, invoice dialogs, client
   directory or the 375px layout.
+- **The loading spinner animation in a browser.** Every data page's first-load
+  branch now renders an animated spinner and the code typechecks/builds, but the
+  animation, its timing and its layout on small screens have not been inspected
+  visually.
 - **A real Gmail API send.** The OAuth token refresh, Gmail MIME payload and PDF
   attachment are covered by a mocked Gmail service test, but no Google Cloud
   project or real refresh token was available here, so no email was delivered

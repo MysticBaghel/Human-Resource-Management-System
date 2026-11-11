@@ -23,11 +23,10 @@ import {
 import { ROLE_LABELS } from "@/api/queries";
 import { useAuth } from "@/auth/AuthContext";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
-import { ErrorState } from "@/components/common/states";
+import { ErrorState, PageSpinner } from "@/components/common/states";
 import { StatusBadge } from "@/components/employees/StatusBadge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/toast";
 import { formatDate, initials } from "@/lib/format";
 import { errorMessage } from "@/lib/errors";
@@ -57,23 +56,6 @@ function Detail({
   );
 }
 
-function PageSkeleton() {
-  return (
-    <div className="mx-auto w-full max-w-4xl space-y-6" aria-busy="true" aria-live="polite">
-      <Skeleton className="h-4 w-24" />
-      <div className="flex items-center gap-4">
-        <Skeleton className="h-14 w-14 rounded-full" />
-        <div className="space-y-2">
-          <Skeleton className="h-6 w-48" />
-          <Skeleton className="h-4 w-32" />
-        </div>
-      </div>
-      <Skeleton className="h-48 w-full" />
-      <span className="sr-only">Loading employee…</span>
-    </div>
-  );
-}
-
 export function EmployeeDetailPage() {
   const params = useParams();
   const id = Number(params.id);
@@ -85,7 +67,7 @@ export function EmployeeDetailPage() {
   const statusMutation = useSetEmployeeStatus();
   const [confirmOpen, setConfirmOpen] = useState(false);
 
-  if (isLoading) return <PageSkeleton />;
+  if (isLoading) return <PageSpinner label="Loading employee…" />;
 
   if (isError || employee === undefined) {
     const notFound = error instanceof ApiError && error.status === 404;

@@ -20,14 +20,13 @@ import {
 import { ROLE_LABELS, type Role } from "@/api/queries";
 import { useTeams } from "@/api/teams";
 import { useAuth } from "@/auth/AuthContext";
-import { ErrorState } from "@/components/common/states";
+import { ErrorState, PageSpinner } from "@/components/common/states";
 import { Field } from "@/components/form/Field";
 import { FormError } from "@/components/form/FieldError";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
-import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/toast";
 import { errorMessage } from "@/lib/errors";
 
@@ -86,17 +85,6 @@ function BackLink({ to, label }: { to: string; label: string }) {
       <ArrowLeft className="h-4 w-4" aria-hidden="true" />
       {label}
     </Link>
-  );
-}
-
-function PageSkeleton() {
-  return (
-    <div className="mx-auto w-full max-w-3xl space-y-6" aria-busy="true" aria-live="polite">
-      <Skeleton className="h-4 w-24" />
-      <Skeleton className="h-8 w-56" />
-      <Skeleton className="h-64 w-full" />
-      <span className="sr-only">Loading employee…</span>
-    </div>
   );
 }
 
@@ -372,7 +360,9 @@ export function EmployeeFormPage() {
     isEdit ? employeeId : undefined,
   );
 
-  if (isEdit && isLoading) return <PageSkeleton />;
+  if (isEdit && isLoading) {
+    return <PageSpinner label="Loading employee…" />;
+  }
 
   if (isEdit && (isError || employee === undefined)) {
     const notFound = error instanceof ApiError && error.status === 404;

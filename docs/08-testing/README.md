@@ -57,7 +57,7 @@ Honest inventory of what has and has not been checked.
     unconfigured, reminder emails/cooldown/queue/dashboard, the scheduled
     command, uploads (type, size, download, delete), PDFs (including
     `Accept: application/pdf`), audit rows and role restrictions.
-  - 62 payroll tests cover calculations, permissions, revisions, revocation,
+  - 63 payroll tests cover calculations, permissions, revisions, revocation,
     generation, duplicates, adjustments, draft cancellation, finalization,
     payment statuses (including cancelled), ownership restrictions, PDF
     generation, the dashboard and audit rows.
@@ -65,8 +65,13 @@ Honest inventory of what has and has not been checked.
 - `ruff check --select E,F` on the changed invoice/audit/backend files — clean
   (generated migrations excluded).
 - `tsc --noEmit` — clean.
-- `npm run build` — production bundle built (623.43 kB JS, 174.49 kB gzip; Vite
-  warns that the single chunk is just over 500 kB).
+- Frontend loading states — every page's first-load branch renders
+  `PageSpinner`/`InlineSpinner`; the app-shell Suspense fallback and login session
+  check reuse the same spinner. This is a typecheck/build verification only; the
+  animation was not observed in a real browser.
+- `npm run build` — production bundle built with per-route code splitting
+  (339.04 kB main JS / 109.02 kB gzip; 27.64 kB CSS / 6.19 kB gzip). No
+  over-500 kB chunk warning remains.
 - `python manage.py migrate` — `invoices.0001_initial` and `invoices.0002`
   (delivery metadata) applied on the local PostgreSQL database.
 - A live PDF request for an existing invoice with `Accept: application/pdf`

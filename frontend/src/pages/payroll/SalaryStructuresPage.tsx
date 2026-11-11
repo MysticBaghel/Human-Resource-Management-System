@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useEmployees } from "@/api/employees";
 import { useSalaryStructures, type SalaryStructure } from "@/api/payroll";
 import { Pagination } from "@/components/common/Pagination";
-import { EmptyState, ErrorState, SkeletonRows } from "@/components/common/states";
+import { EmptyState, ErrorState, PageSpinner } from "@/components/common/states";
 import { SalaryRevisionDialog } from "@/components/payroll/SalaryRevisionDialog";
 import { SalaryStructureDialog } from "@/components/payroll/SalaryStructureDialog";
 import { Button } from "@/components/ui/button";
@@ -26,8 +26,8 @@ import { errorMessage } from "@/lib/errors";
 import { PAGE_SIZE } from "@/lib/query";
 import { usePage } from "@/lib/usePage";
 
-function ListSkeleton() {
-  return <SkeletonRows count={6} height="h-14" label="Loading salary structures…" />;
+function ListLoading() {
+  return <PageSpinner compact label="Loading salary structures…" />;
 }
 
 export function SalaryStructuresPage() {
@@ -106,7 +106,7 @@ export function SalaryStructuresPage() {
           </div>
 
           {isLoading ? (
-            <ListSkeleton />
+            <ListLoading />
           ) : isError ? (
             <ErrorState
               title="Could not load salary structures"

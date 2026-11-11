@@ -11,7 +11,7 @@ import {
   useAuditLogs,
 } from "@/api/audit";
 import { Pagination } from "@/components/common/Pagination";
-import { EmptyState, ErrorState, SkeletonRows } from "@/components/common/states";
+import { EmptyState, ErrorState, PageSpinner } from "@/components/common/states";
 import { AuditActionBadge } from "@/components/audit/AuditActionBadge";
 import { AuditDetailDialog } from "@/components/audit/AuditDetailDialog";
 import { Badge } from "@/components/ui/badge";
@@ -33,8 +33,8 @@ import { errorMessage } from "@/lib/errors";
 import { PAGE_SIZE } from "@/lib/query";
 import { usePage } from "@/lib/usePage";
 
-function ListSkeleton() {
-  return <SkeletonRows count={6} height="h-14" label="Loading audit events…" />;
+function ListLoading() {
+  return <PageSpinner compact label="Loading audit events…" />;
 }
 
 export function AuditLogPage() {
@@ -167,7 +167,7 @@ export function AuditLogPage() {
           </div>
 
           {isLoading ? (
-            <ListSkeleton />
+            <ListLoading />
           ) : isError ? (
             <ErrorState
               title="Could not load the audit log"

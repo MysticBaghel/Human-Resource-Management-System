@@ -75,8 +75,16 @@ permissions are.
 - Clients is a searchable billing directory with active/inactive status,
   create/edit and delete only for clients with no invoices.
 
-All pages have loading, empty and error states and work down to 375px. Lists
-render a desktop table and a mobile card layout.
+Every data page shows a centred animated spinner while its first request is
+running: `PageSpinner` for a whole page, a compact variant inside cards, and
+`InlineSpinner` for one section. Lazy route changes also use `PageSpinner`
+inside the app shell, while session resolution and public routes use
+`FullPageSpinner`. Action buttons still use text-only pending labels
+(`Saving…`, `Sending…`) rather than a spinner icon.
+
+All pages have loading, empty and error states. Most list pages render a desktop
+table and a mobile card layout; the responsive layout is implemented but has not
+been click-tested at 375px (see [10 · Limitations](../10-limitations/README.md)).
 
 ## Key frontend files
 
@@ -87,7 +95,9 @@ src/auth/                     AuthContext, ProtectedRoute, RoleRoute
 src/components/invoices/      client, invoice, payment, reminder and upload dialogs
 src/pages/invoices/           Invoices, Clients, Invoice detail
 src/pages/payroll/            Payroll dashboard, structures, monthly, my payslips
-src/lib/                      date, money, query and formatting helpers
+src/lib/                      date, money formatting, query-string and error helpers
+src/components/ui/spinner.tsx animated spinner primitive
+src/components/common/states.tsx PageSpinner, InlineSpinner, FullPageSpinner
 ```
 
 ## Downloads

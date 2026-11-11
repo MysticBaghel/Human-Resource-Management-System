@@ -7,8 +7,8 @@ import { Outlet } from "react-router-dom";
 import { useAuth } from "@/auth/AuthContext";
 import { UserMenu } from "@/components/layout/UserMenu";
 import { ROLE_LABELS } from "@/api/queries";
+import { PageSpinner } from "@/components/common/states";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Sidebar } from "./Sidebar";
 
 export function AppShell() {
@@ -54,14 +54,7 @@ export function AppShell() {
         </header>
 
         <main className="min-w-0 flex-1 p-4 sm:p-6">
-          <Suspense
-            fallback={
-              <div className="space-y-3" aria-busy="true">
-                <Skeleton className="h-8 w-56" />
-                <Skeleton className="h-64 w-full" />
-              </div>
-            }
-          >
+          <Suspense fallback={<PageSpinner label="Loading page…" />}>
             <Outlet />
           </Suspense>
         </main>

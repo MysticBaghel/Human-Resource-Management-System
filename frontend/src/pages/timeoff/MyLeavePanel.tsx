@@ -13,12 +13,11 @@ import {
 } from "@/api/leave";
 import { useAuth } from "@/auth/AuthContext";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
-import { EmptyState, ErrorState, SkeletonRows } from "@/components/common/states";
+import { EmptyState, ErrorState, PageSpinner } from "@/components/common/states";
 import { BalanceCards } from "@/components/leave/BalanceCards";
 import { LeaveStatusBadge } from "@/components/leave/LeaveStatusBadge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
   TableBody,
@@ -33,8 +32,8 @@ import { formatDays } from "@/lib/format";
 import { showError } from "@/lib/errors";
 import { RequestLeaveDialog } from "./RequestLeaveDialog";
 
-function RequestsSkeleton() {
-  return <SkeletonRows count={4} height="h-12" label="Loading your leave requests…" />;
+function RequestsLoading() {
+  return <PageSpinner compact label="Loading your leave requests…" />;
 }
 
 export function MyLeavePanel() {
@@ -122,11 +121,7 @@ export function MyLeavePanel() {
         </h2>
 
         {balancesPending ? (
-          <div className="grid gap-4 sm:grid-cols-3" aria-busy="true">
-            {Array.from({ length: 3 }).map((_, index) => (
-              <Skeleton key={index} className="h-32 w-full" />
-            ))}
-          </div>
+          <PageSpinner compact label="Loading your balances…" />
         ) : typesError || balancesError ? (
           <ErrorState
             title="Could not load your balances"
@@ -158,7 +153,7 @@ export function MyLeavePanel() {
         </CardHeader>
         <CardContent>
           {requestsLoading ? (
-            <RequestsSkeleton />
+            <RequestsLoading />
           ) : requestsError ? (
             <ErrorState
               title="Could not load your requests"
