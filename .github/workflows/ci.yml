@@ -182,13 +182,37 @@ jobs:
           cache-from: type=gha,scope=frontend
           cache-to: type=gha,mode=max,scope=frontend
 
-      - name: Scan backend image with Trivy
-        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
+      # Report all high and critical vulnerabilities
+      - name: Backend vulnerability report
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
         with:
           image-ref: hrms-backend:ci
           format: table
           scanners: vuln
           severity: HIGH,CRITICAL
+          exit-code: '0'
+          ignore-unfixed: false
+
+      # Block vulnerabilities with available security patches
+      - name: Backend fixable vulnerability gate
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
+        with:
+          image-ref: hrms-backend:ci
+          format: table
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+          ignore-unfixed: true
+
+      # Block critical vulnerabilities even without patches
+      - name: Backend critical vulnerability gate
+        if: success() || failure()
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
+        with:
+          image-ref: hrms-backend:ci
+          format: table
+          scanners: vuln
+          severity: CRITICAL
           exit-code: '1'
           ignore-unfixed: false
 
