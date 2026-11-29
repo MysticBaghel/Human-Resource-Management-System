@@ -140,9 +140,9 @@ jobs:
         run: npm run build
 
   docker-build:
-    name: Docker Image Build
+    name: Docker Build and Security Scan
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
 
     needs:
       - backend-tests
@@ -164,6 +164,8 @@ jobs:
           context: ./backend
           file: ./backend/Dockerfile
           push: false
+          load: true
+          pull: true
           tags: hrms-backend:ci
           cache-from: type=gha,scope=backend
           cache-to: type=gha,mode=max,scope=backend
@@ -174,9 +176,32 @@ jobs:
           context: ./frontend
           file: ./frontend/Dockerfile.prod
           push: false
+          load: true
+          pull: true
           tags: hrms-frontend:ci
           cache-from: type=gha,scope=frontend
           cache-to: type=gha,mode=max,scope=frontend
+
+      - name: Scan backend image with Trivy
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
+        with:
+          image-ref: hrms-backend:ci
+          format: table
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+          ignore-unfixed: false
+
+      - name: Scan frontend image with Trivy
+        if: success() || failure()
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
+        with:
+          image-ref: hrms-frontend:ci
+          format: table
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+          ignore-unfixed: false
 
   secret-scan:
     name: Secret Scanning (Gitleaks)
