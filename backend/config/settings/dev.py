@@ -19,6 +19,8 @@ CSRF_TRUSTED_ORIGINS = [
     "http://127.0.0.1:5173",
     *CSRF_TRUSTED_ORIGINS,  # noqa: F405
 ]
-
+# Isolate development authentication cookies.
+SESSION_COOKIE_NAME = "hrms_dev_sessionid"
+CSRF_COOKIE_NAME = "hrms_dev_csrftoken"
 # Postgres is required by the stop-time exclusion constraint added in Phase 3.
 # Until then SQLite is fine locally, but never use it for those tests.

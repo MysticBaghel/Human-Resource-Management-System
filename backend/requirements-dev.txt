@@ -1,0 +1,12 @@
+
+-r requirements.txt
+
+# Testing and linting
+pytest==9.2.0
+pytest-django==4.14.0
+ruff==0.17.3
+
+# Development dependencies
+iniconfig==2.3.1
+pluggy==1.7.0
+Pygments==2.21.0

@@ -32,3 +32,9 @@ Thumbs.db
 .tmp/
 pdf/
 
+# Database backups
+backups/
+
+# Local documentation artifacts
+/Architecture.zip
+/HRMS-Prod-Phase*.pdf
