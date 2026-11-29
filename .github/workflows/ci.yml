@@ -148,6 +148,7 @@ jobs:
       - backend-tests
       - backend-postgres-tests
       - frontend-checks
+      - secret-scan
 
     steps:
       - name: Checkout repository
@@ -175,3 +176,19 @@ jobs:
           tags: hrms-frontend:ci
           cache-from: type=gha,scope=frontend
           cache-to: type=gha,mode=max,scope=frontend
+
+  secret-scan:
+    name: Secret Scanning (Gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
