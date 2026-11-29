@@ -50,3 +50,62 @@ jobs:
 
       - name: Run backend tests
         run: python -m pytest -q
+  backend-postgres-tests:
+    name: Backend Tests (PostgreSQL)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: backend
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: hrms_ci
+          POSTGRES_USER: hrms_ci
+          POSTGRES_PASSWORD: ci-only-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U hrms_ci -d hrms_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.test_postgres
+      DJANGO_SECRET_KEY: ci-testing-only-not-a-production-secret
+      DATABASE_URL: postgres://hrms_ci:ci-only-password@127.0.0.1:5432/hrms_ci
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            backend/requirements.txt
+            backend/requirements-dev.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Django system checks
+        run: python manage.py check
+
+      - name: Verify PostgreSQL connection
+        run: |
+          python manage.py shell -c "from django.db import connection; connection.ensure_connection(); assert connection.vendor == 'postgresql'; print('PostgreSQL connection verified')"
+
+      - name: Collect static files
+        run: python manage.py collectstatic --noinput
+
+      - name: Run backend tests
+        run: python -m pytest -q --ds=config.settings.test_postgres
