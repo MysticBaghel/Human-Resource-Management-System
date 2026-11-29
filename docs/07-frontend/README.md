@@ -10,7 +10,7 @@ is no separate CSS framework setup beyond Tailwind.
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev        # http://localhost:5173
 ```
 
@@ -25,6 +25,12 @@ npm run build       # tsc -b && vite build
 
 ESLint and Vitest are not configured yet; typecheck and build are the current
 frontend checks.
+
+## Build and runtime
+
+CI and Docker builds use Node.js 22. The production build is served by
+Nginx installed in a minimal Alpine 3.23 runtime; Node.js is not needed
+in the final serving image. See [CI/CD](../11-cicd/README.md).
 
 ## Page map
 

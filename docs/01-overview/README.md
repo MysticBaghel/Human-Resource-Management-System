@@ -42,6 +42,17 @@ PostgreSQL (SQLite also supported for local/test)
 The backend owns every business rule. React route guards are a UX layer only;
 all authorization and scoping is enforced again by the API.
 
+## Container and delivery architecture
+
+```text
+Browser → Nginx (8080 locally) → Gunicorn/Django (8000) → PostgreSQL 16
+Git push → GitHub Actions → tests and security gates → GHCR images
+```
+
+The local production-oriented stack is containerized; cloud deployment is
+not yet implemented. See [Operations](../09-operations/README.md) and
+[CI/CD](../11-cicd/README.md).
+
 ## Repository layout
 
 ```text
@@ -65,6 +76,11 @@ frontend/
   src/pages/           auth, dashboard, employees, teams, time off, audit,
                        payroll, invoices
 docs/                  this documentation set
+.github/workflows/     automated CI and GHCR publishing
+scripts/               database backup, verification and restore
+compose.yaml           development container stack
+compose.prod.yaml      production-oriented Compose overrides
+Makefile               operational shortcuts
 ```
 
 ## Design principles

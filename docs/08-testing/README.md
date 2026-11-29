@@ -6,7 +6,9 @@
 
 ```bash
 cd backend
-pytest
+pip install -r requirements-dev.txt
+python manage.py collectstatic --noinput --settings=config.settings.test
+python -m pytest -q
 ```
 
 Tests use in-memory SQLite by default, so they need no database server. They
@@ -24,12 +26,24 @@ DATABASE_URL=postgres://postgres:postgres@localhost:5432/hrms \
   pytest --ds=config.settings.test_postgres
 ```
 
-The PostgreSQL role needs `CREATEDB` for that command. In this environment the
-development role does not have it, so the automated Postgres suite remains a CI
-step; the invoice and payroll migrations were still applied to the development
-PostgreSQL database and exercised with live API checks.
+The PostgreSQL role needs `CREATEDB` for that command. GitHub Actions now
+runs the suite using an isolated PostgreSQL 16 service container; the job
+has passed. The local development role may still lack `CREATEDB`.
 
-## Verified in this checkout
+## Phase 01–02 verification
+
+- SQLite regression suite after dependency upgrades: 416 passed, 2 skipped.
+- PostgreSQL integration CI, frontend typecheck/build and security gates: passed.
+- Local production stack: all three containers healthy; frontend and API returned HTTP 200.
+- Database backup, test restore and actual restore were verified locally.
+- Manual browser regression checks covered login/logout, dashboard, navigation,
+  employee list/detail, invoice and salary form validation, leave page, refresh
+  and browser console. Full browser coverage remains pending.
+- GHCR publishing, matching tags and anonymous image pulls were verified.
+
+See [CI/CD](../11-cicd/README.md) for automated checks and security policy.
+
+## Earlier application verification
 
 Honest inventory of what has and has not been checked.
 
@@ -113,7 +127,7 @@ Honest inventory of what has and has not been checked.
   details and footer all fit on one A4 page.
 
 **Not verified:** see [10 · Limitations](../10-limitations/README.md). It lists
-the browser click-through gap, the real Gmail delivery gap, the browser test
+the remaining browser coverage gap, the real Gmail delivery gap, the browser test
 suite absence and the remaining operational caveats.
 
 ---

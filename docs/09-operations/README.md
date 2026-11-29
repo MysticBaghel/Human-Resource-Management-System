@@ -2,6 +2,47 @@
 
 [← Previous: Testing](../08-testing/README.md) · [Documentation index](../README.md) · **Next: [10 · Limitations →](../10-limitations/README.md)**
 
+## Container operations
+
+Development and production use separate Compose projects, networks and volumes.
+The production-oriented local stack uses PostgreSQL 16, Gunicorn and Nginx.
+Only Nginx exposes a host port (8080); the backend and database are internal.
+
+Copy the root `.env.example` to `.env` if absent and set the required secrets.
+The root environment file configures Compose; `backend/.env` is for manual
+backend development. Keep both out of Git.
+
+```bash
+make up          # development
+make prod-build  # build production images
+make prod        # start production stack and wait for health
+make status
+make logs
+curl -fsS http://localhost:8080/api/v1/health/
+make prod-down   # stop production stack without deleting volumes
+```
+
+The backend runs migrations and collects static files before starting Gunicorn.
+WhiteNoise serves collected Django static assets. Local HTTP uses insecure
+cookies by design; enable secure cookies and configure HTTPS before public use.
+
+## Database backup and recovery
+
+```bash
+make backup
+make verify-backup BACKUP=backups/<backup-file>
+make restore BACKUP=backups/<backup-file>
+```
+
+Replace the placeholder with the actual backup path. Backups use PostgreSQL
+custom-format dumps. Verification restores into a temporary database; restore
+requires confirmation and creates a safety backup. Restore was tested locally.
+Database backups do not include uploaded media; separate media and offsite
+backups remain necessary. Do not delete volumes as part of normal shutdown.
+
+Published application images and CI security controls are documented in
+[11 · CI/CD](../11-cicd/README.md).
+
 ## Database
 
 `DATABASE_URL` decides the database:
@@ -37,7 +78,7 @@ A fresh Postgres database is empty until those commands run; that is the expecte
 "no tables" state. The time-off migration creates the `btree_gist` extension (as
 the database owner) before adding the exclusion constraint.
 
-Start Postgres however you prefer, for example:
+For manual development only, start Postgres separately if needed, for example:
 
 ```bash
 docker run --name hrms-db -e POSTGRES_USER=hrms -e POSTGRES_PASSWORD=hrms \

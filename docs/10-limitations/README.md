@@ -1,16 +1,15 @@
 # 10 · Limitations and next steps
 
-[← Previous: Operations](../09-operations/README.md) · [Documentation index](../README.md) · [Back to repository README](../../README.md)
+[← Previous: Operations](../09-operations/README.md) · [Documentation index](../README.md) · **Next: [11 · CI/CD →](../11-cicd/README.md)**
 
 This is the honest gap list. Anything claimed as working in the other pages has
 a check behind it; the items below are not claimed as verified.
 
 ## Not verified
 
-- **The React pages in a real browser.** The bundle compiles and the APIs behind
-  every page were exercised over HTTP, but nobody has clicked through the payroll
-  dialogs, salary revision history, employee portal, invoice dialogs, client
-  directory or the 375px layout.
+- **Complete browser coverage.** Selected workflows passed manual regression
+  checks after dependency upgrades; full payroll, invoice and responsive layout
+  coverage and automated browser tests remain pending.
 - **The loading spinner animation in a browser.** Every data page's first-load
   branch now renders an animated spinner and the code typechecks/builds, but the
   animation, its timing and its layout on small screens have not been inspected
@@ -20,10 +19,6 @@ a check behind it; the items below are not claimed as verified.
   project or real refresh token was available here, so no email was delivered
   through Google. The setup command was run only far enough to validate its
   missing-credential error.
-- **The automated PostgreSQL test suite.** It was attempted, but the local
-  development role lacks `CREATEDB`; the suite needs a superuser/CI database role.
-  The migrations and live flows were still exercised against the development
-  PostgreSQL database.
 - **Django admin forms.** Access was checked for the seeded `admin@`; editing
   teams or uploading a company logo through the admin was not exercised.
 - **Lint/test scripts on the frontend.** `npm run lint` and `npm run test` do not
@@ -39,6 +34,15 @@ a check behind it; the items below are not claimed as verified.
   scanner; only extension/content-type/size checks exist now.
 - **Multi-tenant behavior.** There is one company. Roles, teams and scopes assume
   a single organisation.
+
+## Infrastructure and delivery gaps
+
+- Backend HIGH findings without available fixes remain reported residual risks.
+- Scheduled rescanning, PostgreSQL image scanning, SBOMs and image signing are pending.
+- Automated container runtime smoke tests and concurrency stress tests are pending.
+- Publishing both images is non-atomic; commit tags remain mutable.
+- Package-write permission covers the Docker job; action runtime warnings remain.
+- HTTPS, private media storage, offsite backups, Kubernetes, Terraform and AWS deployment are pending.
 
 ## Deliberate trade-offs
 
@@ -69,8 +73,7 @@ a check behind it; the items below are not claimed as verified.
    send to an external address.
 2. Add a browser E2E suite (Playwright) for login, leave approval, payroll and
    the invoice send/download flow.
-3. Add a PostgreSQL service to CI so the exclusion constraint and invoice
-   migrations are tested automatically.
+3. Add automated container smoke tests and deploy matching image versions to Minikube.
 4. Add frontend linting and component tests.
 5. Decide whether invoice files should move to S3-compatible private storage with
    signed URLs and antivirus scanning.
@@ -81,4 +84,4 @@ a check behind it; the items below are not claimed as verified.
 
 ---
 
-[← Previous: Operations](../09-operations/README.md) · [Documentation index](../README.md) · [Back to repository README](../../README.md)
+[← Previous: Operations](../09-operations/README.md) · [Documentation index](../README.md) · **Next: [11 · CI/CD →](../11-cicd/README.md)**

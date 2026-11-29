@@ -4,12 +4,24 @@
 
 ## Requirements
 
-- Python 3.12+ (developed against 3.13)
-- Node.js 20+ (developed against 24)
-- PostgreSQL 16+ for the leave-overlap constraint (PostgreSQL 18 is what is
-  running here). SQLite works for everything else.
+- Python 3.12 (CI and container runtime)
+- Node.js 22 (CI and container builds)
+- PostgreSQL 16 for container and CI environments; SQLite is supported for local tests.
+- Docker with Compose and Make for container-based setup.
 
-## Backend setup
+## Container-based setup
+
+From the repository root, copy `.env.example` to `.env` if it does not
+already exist, then configure the required secrets. Do not commit `.env`.
+
+```bash
+make up
+```
+
+Development frontend: http://localhost:5173. For the separate local
+production-oriented stack, see [Operations](../09-operations/README.md).
+
+## Manual backend setup
 
 ```bash
 cd backend
@@ -57,7 +69,7 @@ suppresses audit writes, so generated demo data is not presented as user
 activity. Its accounts are `demo01@hrms.test` … `demo20@hrms.test` (team leads
 `demo01`, `demo09`, `demo15`), with the same password.
 
-Everyone shares the password `DemoPass123!`. Only `admin@` is staff **and
+For local demos only, everyone shares the password `DemoPass123!`. Only `admin@` is staff **and
 superuser**, so only it can open and actually use the Django admin at `/admin/`.
 The other roles use the React app; they are refused by the admin site.
 
@@ -69,7 +81,7 @@ present fake financial records as real data.
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev        # http://localhost:5173
 ```
 
@@ -103,7 +115,9 @@ credentials, emails print in the backend terminal. The full setup is in
 
 ```bash
 cd backend
-pytest
+pip install -r requirements-dev.txt
+python manage.py collectstatic --noinput --settings=config.settings.test
+python -m pytest -q
 ```
 
 The test suite uses in-memory SQLite by default. What it covers and the

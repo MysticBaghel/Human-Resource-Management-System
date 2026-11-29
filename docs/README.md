@@ -20,6 +20,7 @@ in order or opened section by section.
 | 08 | [Testing](08-testing/README.md) | How tests run and what has been verified |
 | 09 | [Operations](09-operations/README.md) | Database, migrations, media, cron, deployment notes |
 | 10 | [Limitations](10-limitations/README.md) | Known gaps, trade-offs and next steps |
+| 11 | [CI/CD](11-cicd/README.md) | GitHub Actions, security gates, Docker builds, GHCR publishing |
 
 ## Shortcuts
 
@@ -28,6 +29,7 @@ in order or opened section by section.
 - Payroll work → [Payroll](05-payroll/README.md)
 - Invoice/Gmail work → [Invoices](06-invoices/README.md)
 - Production setup → [Operations](09-operations/README.md)
+- CI pipeline and images → [CI/CD](11-cicd/README.md)
 - What is not finished → [Limitations](10-limitations/README.md)
 
 ---
