@@ -30,7 +30,7 @@ import { toast } from "@/components/ui/toast";
 import { toIsoDate } from "@/lib/date";
 
 const money = z
-  .number({ invalid_type_error: "Enter a valid amount." })
+  .number({ error: "Enter a valid amount." })
   .min(0, "An amount cannot be negative.");
 
 const schema = z.object({

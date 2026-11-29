@@ -34,10 +34,10 @@ const itemSchema = z.object({
     .min(1, "Describe this line.")
     .max(255, "Keep the description under 255 characters."),
   quantity: z
-    .number({ invalid_type_error: "Enter a quantity." })
+    .number({ error: "Enter a quantity." })
     .positive("Quantity must be above zero."),
   unit_price: z
-    .number({ invalid_type_error: "Enter a rate." })
+    .number({ error: "Enter a rate." })
     .min(0, "A rate cannot be negative."),
 });
 
@@ -49,10 +49,10 @@ const baseSchema = z.object({
   notes: z.string().max(4000),
   terms: z.string().max(4000),
   discount_amount: z
-    .number({ invalid_type_error: "Enter a discount." })
+    .number({ error: "Enter a discount." })
     .min(0, "A discount cannot be negative."),
   tax_rate: z
-    .number({ invalid_type_error: "Enter a tax rate." })
+    .number({ error: "Enter a tax rate." })
     .min(0, "Tax cannot be negative.")
     .max(100, "Tax cannot exceed 100%."),
   items: z.array(itemSchema).min(1, "Add at least one line item."),
