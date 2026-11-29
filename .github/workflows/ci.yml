@@ -140,9 +140,13 @@ jobs:
         run: npm run build
 
   docker-build:
-    name: Docker Build and Security Scan
+    name: Docker Build, Security Scan and Publish
     runs-on: ubuntu-latest
     timeout-minutes: 30
+
+    permissions:
+      contents: read
+      packages: write
 
     needs:
       - backend-tests
@@ -154,6 +158,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
@@ -226,6 +232,39 @@ jobs:
           severity: HIGH,CRITICAL
           exit-code: '1'
           ignore-unfixed: false
+
+      - name: Authenticate to GHCR
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io \
+            --username "${{ github.actor }}" \
+            --password-stdin
+
+      - name: Publish validated images
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          TAG="sha-${GITHUB_SHA}"
+
+          for SERVICE in backend frontend; do
+            LOCAL_IMAGE="hrms-${SERVICE}:ci"
+            REMOTE_IMAGE="ghcr.io/${OWNER}/hrms-${SERVICE}"
+
+            docker tag "$LOCAL_IMAGE" "${REMOTE_IMAGE}:${TAG}"
+            docker tag "$LOCAL_IMAGE" "${REMOTE_IMAGE}:latest"
+
+            docker push "${REMOTE_IMAGE}:${TAG}"
+            docker push "${REMOTE_IMAGE}:latest"
+          done
+
+      - name: Logout from GHCR
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: docker logout ghcr.io
 
   secret-scan:
     name: Secret Scanning (Gitleaks)
