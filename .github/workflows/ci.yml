@@ -45,5 +45,8 @@ jobs:
       - name: Django system checks
         run: python manage.py check
 
+      - name: Collect static files
+        run: python manage.py collectstatic --noinput
+
       - name: Run backend tests
         run: python -m pytest -q
