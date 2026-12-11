@@ -5,7 +5,10 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
+from apps.core.metrics_views import prometheus_metrics
+
 urlpatterns = [
+    path("metrics/", prometheus_metrics, name="prometheus-metrics"),
     path("admin/", admin.site.urls),
     # auth/ must come before core/, which ends in a catch-all 404 pattern that
     # would otherwise swallow every later path.

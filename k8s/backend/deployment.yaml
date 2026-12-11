@@ -43,10 +43,12 @@ spec:
             - sh
             - -c
             - |
-              python manage.py collectstatic --noinput &&
+              env -u PROMETHEUS_MULTIPROC_DIR python manage.py collectstatic --noinput &&
+              find /tmp/prometheus-multiproc -maxdepth 1 -type f -name '*.db' -delete &&
               exec gunicorn config.wsgi:application \
                 --bind 0.0.0.0:8000 \
                 --workers 2 \
+                --config /app/gunicorn.conf.py \
                 --access-logfile - \
                 --error-logfile -
 
@@ -59,6 +61,8 @@ spec:
                 name: hrms-config
 
           env:
+            - name: PROMETHEUS_MULTIPROC_DIR
+              value: /tmp/prometheus-multiproc
             - name: DJANGO_SECRET_KEY
               valueFrom:
                 secretKeyRef:
@@ -113,10 +117,15 @@ spec:
             failureThreshold: 3
 
           volumeMounts:
+            - name: prometheus-multiproc
+              mountPath: /tmp/prometheus-multiproc
             - name: media
               mountPath: /app/media
 
       volumes:
+        - name: prometheus-multiproc
+          emptyDir:
+            sizeLimit: 128Mi
         - name: media
           persistentVolumeClaim:
             claimName: hrms-media
