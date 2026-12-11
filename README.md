@@ -87,3 +87,7 @@ clean, and a production frontend build succeeds. See
 was not exercised, including the Gmail and PostgreSQL caveats.
 
 **Next: [Documentation index →](docs/README.md)**
+
+## Kubernetes deployment
+
+See [Kubernetes deployment and operations](docs/12-kubernetes/README.md).

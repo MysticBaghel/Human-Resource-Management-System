@@ -27,8 +27,8 @@ flowchart TD
     I -->|No| K[Validation only or failed run]
 ```
 
-The five prerequisite jobs run in parallel. The Docker job starts only after
-all five succeed. Images are loaded locally, scanned and pushed without rebuilding.
+The six prerequisite jobs run in parallel. The Docker job starts only after
+all six succeed. Images are loaded locally, scanned and pushed without rebuilding.
 
 ## Workflow
 
@@ -149,9 +149,14 @@ by this pipeline.
 
 Remaining work includes runtime smoke tests, automated browser tests, scheduled
 rescanning, PostgreSQL image scanning, narrower publishing permissions, action
-runtime updates, SBOMs and signing. Kubernetes deployment, Terraform and GitOps
-are planned. See [Limitations](../10-limitations/README.md).
+runtime updates, SBOMs and signing. Local Kubernetes deployment is implemented. Terraform and GitOps are planned. See [Limitations](../10-limitations/README.md).
 
 ---
 
 [← Previous: Limitations](../10-limitations/README.md) · [Documentation index](../README.md) · [Back to repository README](../../README.md)
+
+## Kubernetes validation
+
+CI checks Kustomize rendering, workload security and immutable release consistency before Docker builds.
+
+See [Kubernetes deployment](../12-kubernetes/README.md).

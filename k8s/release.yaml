@@ -1,0 +1,26 @@
+release: hrms-k8s-phase-03
+environment: local-production
+date: "2026-12-11"
+
+images:
+  backend: ghcr.io/mysticbaghel/hrms-backend@sha256:661b6320e8eb978741622ca93583291ca5f4c9d0c835764348b901a20a36c9d8
+  frontend: ghcr.io/mysticbaghel/hrms-frontend@sha256:8a6aae7c1a66cbedfe17aad6ca329fe49267e840934e29f9c84610056e9e421a
+  postgres: docker.io/library/postgres@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+
+infrastructure:
+  kubernetes: "v1.37.0"
+  minikube: "v1.39.0"
+  traefikChart: "43.2.0"
+  namespace: hrms-prod
+
+verification:
+  totalHttpRequests: 339205
+  failedHttpRequests: 295
+  databaseRestore: passed
+  databasePersistence: passed
+  mediaPersistence: passed
+  autoscaling: passed
+  rollingUpdate: passed
+  rollback: passed
+  networkIsolation: passed
+  nonRootExecution: passed

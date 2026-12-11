@@ -53,3 +53,35 @@ seed:
 
 restore:
 	./scripts/restore.sh "$(BACKUP)"
+
+# Kubernetes production environment
+KUBE := kubectl --context=hrms-prod -n hrms-prod
+
+.PHONY: k8s-start k8s-stop k8s-status k8s-health k8s-logs k8s-validate k8s-diff k8s-backup
+
+k8s-start:
+	minikube start -p hrms-prod
+
+k8s-stop:
+	minikube stop -p hrms-prod
+
+k8s-status:
+	$(KUBE) get deployments,statefulsets,pods,svc,ingress,hpa,pvc
+
+k8s-health:
+	curl -fsS http://hrms.test:30080/api/v1/health/
+	@echo
+
+k8s-logs:
+	$(KUBE) logs -f deployment/backend --all-pods=true
+
+k8s-validate:
+	kubectl kustomize k8s/ > /tmp/hrms-manifests.yaml
+	python3 scripts/validate-k8s.py /tmp/hrms-manifests.yaml
+	$(KUBE) apply -k k8s/ --dry-run=server
+
+k8s-diff:
+	$(KUBE) diff -k k8s/
+
+k8s-backup:
+	./scripts/k8s-backup.sh

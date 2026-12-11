@@ -35,3 +35,7 @@ in order or opened section by section.
 ---
 
 [Back to repository README](../README.md) · **Next: [01 · Overview →](01-overview/README.md)**
+
+## Kubernetes
+
+[12 - Kubernetes deployment](12-kubernetes/README.md)

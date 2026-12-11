@@ -158,6 +158,7 @@ jobs:
       - frontend-checks
       - secret-scan
       - dependency-scan
+      - kubernetes-validation
 
     steps:
       - name: Checkout repository
@@ -316,3 +317,28 @@ jobs:
         if: always()
         working-directory: frontend
         run: npm audit --audit-level=high
+
+
+  kubernetes-validation:
+    name: Kubernetes Manifest Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up kubectl
+        uses: azure/setup-kubectl@v4
+        with:
+          version: 'v1.37.3'
+
+      - name: Render Kubernetes manifests
+        run: |
+          kubectl kustomize k8s/ > /tmp/hrms-manifests.yaml
+          test -s /tmp/hrms-manifests.yaml
+
+      - name: Validate YAML and release image references
+        run: |
+          python3 -m pip install PyYAML
+          python3 scripts/validate-k8s.py /tmp/hrms-manifests.yaml

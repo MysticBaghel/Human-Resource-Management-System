@@ -194,3 +194,7 @@ stay consistent; the admin is intentionally read-only for them.
 ---
 
 [← Previous: Testing](../08-testing/README.md) · [Documentation index](../README.md) · **Next: [10 · Limitations →](../10-limitations/README.md)**
+
+## Kubernetes operations
+
+See [Kubernetes operations](../12-kubernetes/README.md).

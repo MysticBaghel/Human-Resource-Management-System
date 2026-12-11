@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hrms-config
+  namespace: hrms-prod
+data:
+  DJANGO_SETTINGS_MODULE: "config.settings.prod"
+  DJANGO_DEBUG: "False"
+  DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,backend,backend.hrms-prod.svc.cluster.local,hrms.test"
+  CSRF_TRUSTED_ORIGINS: "http://localhost:8080,http://127.0.0.1:8080,http://hrms.test:30080"
+  FRONTEND_URL: "http://hrms.test:30080"
+  DJANGO_SECURE_COOKIES: "False"
+  INVOICE_EMAIL_FALLBACK: "False"

@@ -42,7 +42,7 @@ a check behind it; the items below are not claimed as verified.
 - Automated container runtime smoke tests and concurrency stress tests are pending.
 - Publishing both images is non-atomic; commit tags remain mutable.
 - Package-write permission covers the Docker job; action runtime warnings remain.
-- HTTPS, private media storage, offsite backups, Kubernetes, Terraform and AWS deployment are pending.
+- HTTPS, private media storage, offsite backups, Terraform and AWS deployment are pending.
 
 ## Deliberate trade-offs
 
@@ -73,7 +73,7 @@ a check behind it; the items below are not claimed as verified.
    send to an external address.
 2. Add a browser E2E suite (Playwright) for login, leave approval, payroll and
    the invoice send/download flow.
-3. Add automated container smoke tests and deploy matching image versions to Minikube.
+3. Add automated container smoke tests and expand Kubernetes observability and runtime testing.
 4. Add frontend linting and component tests.
 5. Decide whether invoice files should move to S3-compatible private storage with
    signed URLs and antivirus scanning.
