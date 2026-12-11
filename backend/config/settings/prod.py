@@ -10,6 +10,11 @@ if SECRET_KEY.startswith("unsafe-dev-key"):  # noqa: F405
 
 ALLOWED_HOSTS = env("DJANGO_ALLOWED_HOSTS")
 
+# Allow Prometheus to scrape this Kubernetes Pod directly.
+POD_IP = env("POD_IP", default="")
+if POD_IP and POD_IP not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(POD_IP)
+
 # CORS: allow the deployed React frontend.
 # Same-origin frontend and API behind Nginx.
 CORS_ALLOWED_ORIGINS = env("CORS_ALLOWED_ORIGINS", default=[])

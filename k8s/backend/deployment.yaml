@@ -61,6 +61,10 @@ spec:
                 name: hrms-config
 
           env:
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
             - name: PROMETHEUS_MULTIPROC_DIR
               value: /tmp/prometheus-multiproc
             - name: DJANGO_SECRET_KEY
