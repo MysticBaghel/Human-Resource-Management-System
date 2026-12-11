@@ -36,7 +36,7 @@ spec:
 
       containers:
         - name: backend
-          image: ghcr.io/mysticbaghel/hrms-backend@sha256:661b6320e8eb978741622ca93583291ca5f4c9d0c835764348b901a20a36c9d8
+          image: ghcr.io/mysticbaghel/hrms-backend@sha256:0c21126e99db20cbeab74c142c5e6b3742ac372694e62863b012eaa314857864
           imagePullPolicy: IfNotPresent
 
           command:

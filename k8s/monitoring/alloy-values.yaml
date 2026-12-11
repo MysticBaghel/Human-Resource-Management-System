@@ -1,0 +1,56 @@
+controller:
+  type: deployment
+  replicas: 1
+
+rbac:
+  create: true
+
+alloy:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 300m
+      memory: 512Mi
+
+  configMap:
+    create: true
+    content: |
+      discovery.kubernetes "hrms" {
+        role = "pod"
+
+        namespaces {
+          names = ["hrms-prod", "traefik"]
+        }
+      }
+
+      discovery.relabel "hrms" {
+        targets = discovery.kubernetes.hrms.targets
+
+        rule {
+          source_labels = ["__meta_kubernetes_namespace"]
+          target_label = "namespace"
+        }
+
+        rule {
+          source_labels = ["__meta_kubernetes_pod_name"]
+          target_label = "pod"
+        }
+
+        rule {
+          source_labels = ["__meta_kubernetes_pod_container_name"]
+          target_label = "container"
+        }
+      }
+
+      loki.source.kubernetes "hrms" {
+        targets    = discovery.relabel.hrms.output
+        forward_to = [loki.write.default.receiver]
+      }
+
+      loki.write "default" {
+        endpoint {
+          url = "http://loki-gateway.monitoring.svc.cluster.local/loki/api/v1/push"
+        }
+      }

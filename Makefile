@@ -85,3 +85,27 @@ k8s-diff:
 
 k8s-backup:
 	./scripts/k8s-backup.sh
+
+# Phase 04 observability
+MON := kubectl --context=hrms-prod -n monitoring
+
+.PHONY: monitoring-install monitoring-status monitoring-verify monitoring-grafana monitoring-prometheus monitoring-alertmanager
+
+monitoring-install:
+	./scripts/monitoring-install.sh
+
+monitoring-status:
+	$(MON) get pods,svc,pvc
+	$(MON) top pods
+
+monitoring-verify:
+	./scripts/monitoring-verify.sh
+
+monitoring-grafana:
+	$(MON) port-forward svc/monitoring-grafana 3000:80
+
+monitoring-prometheus:
+	$(MON) port-forward svc/monitoring-kube-prometheus-prometheus 9090:9090
+
+monitoring-alertmanager:
+	$(MON) port-forward svc/monitoring-kube-prometheus-alertmanager 9093:9093

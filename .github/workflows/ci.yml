@@ -193,6 +193,9 @@ jobs:
           cache-from: type=gha,scope=frontend
           cache-to: type=gha,mode=max,scope=frontend
 
+      - name: Frontend non-root runtime smoke test
+        run: bash scripts/frontend-smoke-test.sh hrms-frontend:ci
+
       # Report all high and critical vulnerabilities
       - name: Backend vulnerability report
         uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1

@@ -39,3 +39,5 @@ in order or opened section by section.
 ## Kubernetes
 
 [12 - Kubernetes deployment](12-kubernetes/README.md)
+
+- [Phase 04 - Observability](13-observability/README.md)

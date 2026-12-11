@@ -30,7 +30,7 @@ spec:
 
       containers:
         - name: frontend
-          image: ghcr.io/mysticbaghel/hrms-frontend@sha256:8a6aae7c1a66cbedfe17aad6ca329fe49267e840934e29f9c84610056e9e421a
+          image: ghcr.io/mysticbaghel/hrms-frontend@sha256:abdd3887effe8cea488f012f25f63d178ed4ae3af3080fdd17c5bd0f38247706
           imagePullPolicy: IfNotPresent
 
           ports:

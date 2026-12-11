@@ -1,0 +1,128 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: hrms-alerts
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: hrms.availability
+      rules:
+        - alert: HRMSBackendUnavailable
+          expr: |
+            (max(up{namespace="hrms-prod",service="backend"}) == 0)
+            or absent(up{namespace="hrms-prod",service="backend"})
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "HRMS backend unavailable"
+            description: "No healthy backend scrape target."
+
+        - alert: HRMSPostgresUnavailable
+          expr: pg_up == 0
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "PostgreSQL unavailable"
+            description: "PostgreSQL exporter cannot connect to the database."
+
+        - alert: HRMSPostgresExporterDown
+          expr: |
+            (up{namespace="monitoring",service="hrms-postgres-exporter-prometheus-postgres-exporter"} == 0)
+            or absent(up{namespace="monitoring",service="hrms-postgres-exporter-prometheus-postgres-exporter"})
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: "PostgreSQL exporter unavailable"
+
+    - name: hrms.application
+      rules:
+        - alert: HRMSHighHTTPErrorRate
+          expr: |
+            (
+              sum(rate(hrms_http_requests_total{status=~"5.."}[5m]))
+              /
+              clamp_min(sum(rate(hrms_http_requests_total[5m])), 0.000001)
+            ) > 0.05
+            and sum(increase(hrms_http_requests_total[5m])) >= 20
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "High HRMS HTTP error rate"
+            description: "More than 5% of requests return HTTP 5xx."
+
+        - alert: HRMSHighLatency
+          expr: |
+            histogram_quantile(
+              0.95,
+              sum by(le)(
+                rate(hrms_http_request_duration_seconds_bucket[5m])
+              )
+            ) > 0.5
+            and sum(increase(hrms_http_requests_total[5m])) >= 20
+          for: 3m
+          labels:
+            severity: warning
+          annotations:
+            summary: "High HRMS request latency"
+            description: "P95 request latency exceeds 500ms."
+
+    - name: hrms.infrastructure
+      rules:
+        - alert: HRMSBackendReplicasUnavailable
+          expr: |
+            kube_deployment_status_replicas_ready{
+              namespace="hrms-prod",deployment="backend"
+            }
+            <
+            kube_deployment_spec_replicas{
+              namespace="hrms-prod",deployment="backend"
+            }
+          for: 3m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Backend replicas unavailable"
+
+        - alert: HRMSBackendHighMemory
+          expr: |
+            (
+              sum by(namespace,pod,container)(
+                container_memory_working_set_bytes{
+                  namespace="hrms-prod",container="backend"
+                }
+              )
+              /
+              sum by(namespace,pod,container)(
+                kube_pod_container_resource_limits{
+                  namespace="hrms-prod",
+                  container="backend",
+                  resource="memory",
+                  unit="byte"
+                }
+              )
+            ) > 0.8
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Backend memory usage above 80%"
+            description: "Pod {{ $labels.pod }} is approaching its memory limit."
+
+        - alert: HRMSBackendRestarting
+          expr: |
+            increase(
+              kube_pod_container_status_restarts_total{
+                namespace="hrms-prod",container="backend"
+              }[10m]
+            ) > 0
+          labels:
+            severity: warning
+          annotations:
+            summary: "Backend container restarted"
+            description: "Pod {{ $labels.pod }} restarted recently."

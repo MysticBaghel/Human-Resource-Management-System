@@ -1,10 +1,10 @@
-release: hrms-k8s-phase-03
+release: hrms-k8s-phase-04-observability
 environment: local-production
 date: "2026-12-11"
 
 images:
-  backend: ghcr.io/mysticbaghel/hrms-backend@sha256:661b6320e8eb978741622ca93583291ca5f4c9d0c835764348b901a20a36c9d8
-  frontend: ghcr.io/mysticbaghel/hrms-frontend@sha256:8a6aae7c1a66cbedfe17aad6ca329fe49267e840934e29f9c84610056e9e421a
+  backend: ghcr.io/mysticbaghel/hrms-backend@sha256:0c21126e99db20cbeab74c142c5e6b3742ac372694e62863b012eaa314857864
+  frontend: ghcr.io/mysticbaghel/hrms-frontend@sha256:abdd3887effe8cea488f012f25f63d178ed4ae3af3080fdd17c5bd0f38247706
   postgres: docker.io/library/postgres@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
 
 infrastructure:
@@ -13,6 +13,7 @@ infrastructure:
   traefikChart: "43.2.0"
   namespace: hrms-prod
 
+# Historical Phase 03 verification results
 verification:
   totalHttpRequests: 339205
   failedHttpRequests: 295
@@ -24,3 +25,29 @@ verification:
   rollback: passed
   networkIsolation: passed
   nonRootExecution: passed
+
+observability:
+  prometheusChart: "96.2.0"
+  postgresExporterChart: "8.4.0"
+  lokiChart: "7.7.0"
+  alloyChart: "1.16.1"
+  metricsRetention: "7d"
+  logsRetention: "7d"
+  dashboardPanels: 15
+  alertRules: 8
+
+phase04Verification:
+  healthyScrapeTargets: 16
+  totalScrapeTargets: 16
+  infrastructureLoadRequests: 59197
+  infrastructureLoadFailures: 0
+  applicationMetrics: passed
+  gunicornMultiprocessLocalTest: passed
+  postgresMonitoring: passed
+  traefikMonitoring: passed
+  centralizedLogging: passed
+  dashboardProvisioning: passed
+  alertDelivery: passed
+  alertRecovery: passed
+  publicMetricsProtection: passed
+  internalNetworkIsolation: passed

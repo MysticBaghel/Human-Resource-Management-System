@@ -38,3 +38,15 @@ accessLog:
 
 global:
   aliasHeadersStrategy: reject
+
+metrics:
+  prometheus:
+    entryPoint: metrics
+    service:
+      enabled: true
+    serviceMonitor:
+      enabled: true
+      interval: "30s"
+      scrapeTimeout: "10s"
+      additionalLabels:
+        release: monitoring

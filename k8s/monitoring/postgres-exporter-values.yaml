@@ -1,0 +1,38 @@
+replicaCount: 1
+
+service:
+  type: ClusterIP
+
+serviceMonitor:
+  enabled: true
+  interval: 30s
+  timeout: 10s
+  labels:
+    release: monitoring
+
+config:
+  datasource:
+    host: db.hrms-prod.svc.cluster.local
+    port: "5432"
+    database: hrms
+    user: hrms_monitor
+    passwordSecret:
+      name: hrms-postgres-exporter
+      key: password
+    sslmode: disable
+
+podLabels:
+  app: hrms-postgres-exporter
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+
+rbac:
+  create: false
+
+automountServiceAccountToken: false
