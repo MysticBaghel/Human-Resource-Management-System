@@ -22,6 +22,10 @@ RUN apk upgrade --no-cache \
     && ln -sf /dev/stdout /var/log/nginx/access.log \
     && ln -sf /dev/stderr /var/log/nginx/error.log
 
+# Prepare writable runtime directories for non-root Nginx.
+RUN mkdir -p /var/lib/nginx/tmp /var/lib/nginx/logs /run/nginx \
+    && chown -R 100:101 /var/lib/nginx /run/nginx /var/log/nginx
+
 COPY nginx.conf /etc/nginx/http.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 
