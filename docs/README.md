@@ -21,6 +21,10 @@ in order or opened section by section.
 | 09 | [Operations](09-operations/README.md) | Database, migrations, media, cron, deployment notes |
 | 10 | [Limitations](10-limitations/README.md) | Known gaps, trade-offs and next steps |
 | 11 | [CI/CD](11-cicd/README.md) | GitHub Actions, security gates, Docker builds, GHCR publishing |
+| 12 | [Kubernetes](12-kubernetes/README.md) | Local deployment, scaling and recovery |
+| 13 | [Observability](13-observability/README.md) | Metrics, logging and alerting |
+| 14 | [AWS deployment](14-aws-deployment/README.md) | Terraform, EKS, verification and cleanup |
+| 15 | [Deployment evidence](15-deployment-evidence/README.md) | Selected screenshots |
 
 ## Shortcuts
 
@@ -36,8 +40,3 @@ in order or opened section by section.
 
 [Back to repository README](../README.md) · **Next: [01 · Overview →](01-overview/README.md)**
 
-## Kubernetes
-
-[12 - Kubernetes deployment](12-kubernetes/README.md)
-
-- [Phase 04 - Observability](13-observability/README.md)

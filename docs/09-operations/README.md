@@ -198,3 +198,6 @@ stay consistent; the admin is intentionally read-only for them.
 ## Kubernetes operations
 
 See [Kubernetes operations](../12-kubernetes/README.md).
+
+
+[Documentation index](../README.md) · [Continue to kubernetes](../12-kubernetes/README.md)

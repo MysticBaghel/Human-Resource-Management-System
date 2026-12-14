@@ -129,3 +129,6 @@ Installation automation requires existing monitoring
 credentials and has not been tested from an empty cluster.
 
 Distributed tracing is outside this phase.
+
+
+[Documentation index](../README.md) · [Continue to aws deployment](../14-aws-deployment/README.md)

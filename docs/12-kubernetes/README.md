@@ -107,3 +107,6 @@ Database migrations and release deployment remain manual.
 - Fresh-cluster recreation remains unverified.
 - PostgreSQL image scanning remains pending.
 - Automated delivery, Terraform and AWS deployment pending.
+
+
+[Documentation index](../README.md) · [Continue to observability](../13-observability/README.md)

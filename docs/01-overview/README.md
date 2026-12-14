@@ -49,9 +49,7 @@ Browser → Nginx (8080 locally) → Gunicorn/Django (8000) → PostgreSQL 16
 Git push → GitHub Actions → tests and security gates → GHCR images
 ```
 
-The local production-oriented stack is containerized; cloud deployment is
-not yet implemented. See [Operations](../09-operations/README.md) and
-[CI/CD](../11-cicd/README.md).
+The production-oriented stack was deployed locally on Kubernetes and temporarily on AWS EKS using Terraform. AWS resources were removed after verification. See [Operations](../09-operations/README.md), [CI/CD](../11-cicd/README.md) and [AWS deployment](../14-aws-deployment/README.md).
 
 ## Repository layout
 
@@ -77,7 +75,9 @@ frontend/
                        payroll, invoices
 docs/                  this documentation set
 .github/workflows/     automated CI and GHCR publishing
-scripts/               database backup, verification and restore
+k8s/                   Kubernetes manifests and monitoring configuration
+terraform/             AWS infrastructure as code
+scripts/               backup, restore, validation and monitoring helpers
 compose.yaml           development container stack
 compose.prod.yaml      production-oriented Compose overrides
 Makefile               operational shortcuts

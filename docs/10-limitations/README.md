@@ -42,7 +42,7 @@ a check behind it; the items below are not claimed as verified.
 - Automated container runtime smoke tests and concurrency stress tests are pending.
 - Publishing both images is non-atomic; commit tags remain mutable.
 - Package-write permission covers the Docker job; action runtime warnings remain.
-- HTTPS, private media storage, offsite backups, Terraform and AWS deployment are pending.
+- HTTPS, private object storage and offsite backups remain pending. Terraform and temporary AWS EKS deployment are completed; automated continuous deployment, GitOps and high availability remain pending. See [AWS limitations](../14-aws-deployment/README.md#12-limitations).
 
 ## Deliberate trade-offs
 

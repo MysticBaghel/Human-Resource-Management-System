@@ -1,25 +1,85 @@
-# HRMS
+# Human Resource Management System (HRMS)
 
-A full-stack Human Resource Management System for a single company. It covers
-the employee lifecycle, teams, time off, payroll and payslips, client invoicing,
-document uploads and a company-wide audit log.
+A full-stack, single-company HRMS with a production-oriented delivery platform. Built with Django REST Framework, React and PostgreSQL, then containerized, tested, deployed to Kubernetes and demonstrated on AWS EKS using Terraform.
 
-Django + DRF backend · React + Vite frontend · PostgreSQL · ReportLab PDFs ·
-Gmail API with OAuth 2.0.
+**Deployment status:** temporary AWS demonstration completed and infrastructure removed. This is not a live hosted service or a highly available production environment.
 
-## What is included
+## Application
 
-- Email/password authentication, roles and session + CSRF security
-- Employees, teams, manager relationships and the invite flow
-- Time off: balances, requests, approvals, calendar, half days and holidays
-- Payroll: versioned salary structures, monthly runs, revisions, payments and PDF
-  payslips
-- Invoices: clients, line items, tax/discount, payments, reminders, uploads and
-  PDF invoices
-- Role-scoped dashboards, audit logging and the full JSON API
-- Responsive React pages with animated loading spinners, empty and error states
+- Role-based access for administrators, HR, managers and employees; session authentication and CSRF protection.
+- Employee records, teams, invitations, leave balances, approvals and holidays.
+- Versioned salary structures, payroll runs, revisions and PDF payslips.
+- Client invoices, payments, reminders, document uploads and PDF generation.
+- Role-scoped dashboards, audit trails and Gmail OAuth integration (live Gmail delivery not verified).
+
+![HRMS dashboard on AWS](docs/assets/aws-hrms-dashboard.png)
+
+## Technology stack
+
+| Layer | Technologies |
+|---|---|
+| Application | Django, DRF, React, TypeScript, Vite, TanStack Query |
+| Data | PostgreSQL, ReportLab |
+| Containers | Docker, Compose, Gunicorn, Nginx |
+| Delivery | GitHub Actions, GHCR, Gitleaks, pip-audit, npm audit, Trivy |
+| Orchestration | Kubernetes, Minikube, Kustomize, Helm, Traefik, HPA |
+| Observability | Prometheus, Grafana, Alertmanager, Loki, Grafana Alloy, exporters |
+| Cloud / IaC | Terraform, AWS EKS, EC2, VPC, IAM, EBS |
+
+## Architecture
+
+```mermaid
+flowchart TD
+    Git[GitHub] --> CI[GitHub Actions: tests and security scans]
+    CI --> Registry[GHCR images]
+    Registry --> K8s[Kubernetes workloads]
+    TF[Terraform] --> AWS[AWS VPC / EKS / EC2 / IAM]
+    AWS --> K8s
+    Browser --> Ingress[Traefik]
+    Ingress --> UI[React / Nginx]
+    UI --> API[Django / Gunicorn]
+    API --> DB[(PostgreSQL)]
+    DB --> EBS[EBS persistent storage on AWS]
+    API --> Media[Media PVC]
+    API --> Prom[Prometheus]
+    Prom --> Grafana
+    Prom --> Alertmanager
+    K8s --> Alloy --> Loki --> Grafana
+```
+
+CI publishes images; Kubernetes deployment is operator-driven, not automated GitOps or continuous deployment.
+
+## Engineering phases
+
+| Phase | Implementation | Documentation |
+|---|---|---|
+| 01 | Production Docker Compose, backups and recovery | [Operations](docs/09-operations/README.md) |
+| 02 | CI, security gates and image publishing | [CI/CD](docs/11-cicd/README.md) |
+| 03 | Kubernetes, ingress, persistence, HPA and recovery | [Kubernetes](docs/12-kubernetes/README.md) |
+| 04 | Metrics, dashboards, logs and alerting | [Observability](docs/13-observability/README.md) |
+| 05 | Terraform-managed AWS EKS deployment and cleanup | [AWS deployment](docs/14-aws-deployment/README.md) |
+
+## Recorded verification
+
+| Environment | Recorded result |
+|---|---|
+| Application | 416 backend tests passed, 2 skipped; frontend typecheck and build passed |
+| Local Kubernetes | 339,205 health requests across reliability tests; 295 failed |
+| Local observability | 16/16 scrape targets healthy; 59,197 load-test requests, zero failures |
+| AWS EKS | 3,010 health requests over 120 seconds, zero failures via port forwarding |
+| AWS monitoring | 18/18 scrape targets healthy; 8/8 alert rules healthy |
+| Recovery | Backend pod replacement and PostgreSQL persistence verified |
+
+These are historical results recorded in the repository, not fresh benchmarks or uptime guarantees. Cloud HPA scale-up was not triggered; local scale-up was demonstrated.
+
+![Grafana on AWS](docs/assets/aws-grafana.png)
+
+More screenshots: [deployment evidence](docs/15-deployment-evidence/README.md).
 
 ## Quick start
+
+For Docker development, install Docker with Compose, copy `.env.example` to `.env`, replace placeholder secrets and run `make up`. For production-style Compose use `make prod` (frontend port 8080). See [Operations](docs/09-operations/README.md) for configuration and backup procedures.
+
 
 ### Backend
 
@@ -64,30 +124,6 @@ Only `admin@hrms.test` is staff and superuser, so only it can use Django admin a
 
 ## Documentation
 
-**Start here → [docs/README.md](docs/README.md)**
+[Complete documentation index](docs/README.md) · [Known limitations](docs/10-limitations/README.md)
 
-Read the pages in order:
-
-1. [Overview](docs/01-overview/README.md) — scope, architecture and layout
-2. [Getting started](docs/02-getting-started/README.md) — setup, seeds, accounts
-3. [Features](docs/03-features/README.md) — people, teams, invites and time off
-4. [API](docs/04-api/README.md) — endpoints, roles, scoping and error shape
-5. [Payroll](docs/05-payroll/README.md) — salary versions, runs, payslips
-6. [Invoices](docs/06-invoices/README.md) — billing, reminders and Gmail OAuth
-7. [Frontend](docs/07-frontend/README.md) — routes, pages and UI conventions
-8. [Testing](docs/08-testing/README.md) — test suites and verified status
-9. [Operations](docs/09-operations/README.md) — database, media, cron, deployment
-10. [Limitations](docs/10-limitations/README.md) — known gaps and next steps
-
-## Verification
-
-Current local checks: **416 backend tests passed, 2 skipped**, `tsc --noEmit`
-clean, and a production frontend build succeeds. See
-[docs/08-testing/README.md](docs/08-testing/README.md) for exactly what was and
-was not exercised, including the Gmail and PostgreSQL caveats.
-
-**Next: [Documentation index →](docs/README.md)**
-
-## Kubernetes deployment
-
-See [Kubernetes deployment and operations](docs/12-kubernetes/README.md).
+Application architecture PDFs are retained in [Architecture](Architecture/). Infrastructure manifests are in [k8s](k8s/), provisioning in [terraform](terraform/), and automation helpers in [scripts](scripts/).

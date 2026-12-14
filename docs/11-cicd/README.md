@@ -17,6 +17,8 @@ flowchart TD
     A --> E[Gitleaks]
     A --> F[Dependency audits]
     B --> G[Docker Buildx]
+    A --> L[Kustomize validation]
+    L --> G
     C --> G
     D --> G
     E --> G
@@ -47,6 +49,7 @@ Source: [ci.yml](../../.github/workflows/ci.yml).
 | `frontend-checks` | Node.js 22, npm ci, typecheck, Vite build |
 | `secret-scan` | Gitleaks with Git history available |
 | `dependency-scan` | pip-audit and npm audit |
+| `kubernetes-validation` | Kustomize rendering and manifest validation |
 | `docker-build` | Buildx, Trivy, conditional GHCR publishing |
 
 See [Testing](../08-testing/README.md) for application validation details.
@@ -149,7 +152,7 @@ by this pipeline.
 
 Remaining work includes runtime smoke tests, automated browser tests, scheduled
 rescanning, PostgreSQL image scanning, narrower publishing permissions, action
-runtime updates, SBOMs and signing. Local Kubernetes deployment is implemented. Terraform and GitOps are planned. See [Limitations](../10-limitations/README.md).
+runtime updates, SBOMs and signing. Local Kubernetes deployment is implemented. Terraform-managed AWS deployment was demonstrated separately from CI; GitOps and automated continuous deployment remain planned. See [Limitations](../10-limitations/README.md).
 
 ---
 
@@ -160,3 +163,6 @@ runtime updates, SBOMs and signing. Local Kubernetes deployment is implemented. 
 CI checks Kustomize rendering, workload security and immutable release consistency before Docker builds.
 
 See [Kubernetes deployment](../12-kubernetes/README.md).
+
+
+[Documentation index](../README.md) · [Continue to kubernetes](../12-kubernetes/README.md)
